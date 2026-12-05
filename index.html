@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2ede4" />
+    <title>Portal Print</title>
+    <meta name="description" content="Point your phone at a printed postcard and it opens into the place it was taken. WebAR with three.js and MindAR." />
+    <meta property="og:title" content="Portal Print" />
+    <meta property="og:description" content="Three postcards that open into the places they were taken." />
+    <meta property="og:image" content="/og.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="intro" class="screen intro">
+      <header class="masthead">
+        <p class="kicker">WebAR · image tracking</p>
+        <h1>Portal Print</h1>
+        <p class="lede">
+          Three postcards from three real places. Point your phone at one and the photo turns into a window:
+          move the phone and you can look past its edges into the rest of the scene.
+        </p>
+      </header>
+
+      <section class="cards" aria-label="The postcards">
+        <!-- filled from src/worlds.json -->
+      </section>
+
+      <section class="how">
+        <ol>
+          <li><strong>Print the postcards</strong> (<a href="/targets/portal-print-postcards.pdf" download>A4 PDF</a>), or tap one above to show it full screen on another device.</li>
+          <li><strong>Tap Start</strong> and allow the camera.</li>
+          <li><strong>Hold the phone about 30 cm away.</strong> Once it opens, tilt and move to look around. Tap the screen to switch to night.</li>
+        </ol>
+        <button id="start" class="button primary" type="button">Start camera</button>
+        <div id="handoff" class="handoff" hidden>
+          <div id="qr" class="qr" role="img" aria-label="QR code for this page"></div>
+          <p>This works best on a phone. Scan the code to open this page there, then point the phone at a postcard on this screen.</p>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p>
+          Panoramas and the fern model: <a href="https://polyhaven.com" rel="noopener">Poly Haven</a>, CC0.
+          Built with <a href="https://threejs.org" rel="noopener">three.js</a> and
+          <a href="https://github.com/hiukim/mind-ar-js" rel="noopener">MindAR</a>.
+          <a href="https://github.com/krajbanshi25/webar-portal-print" rel="noopener">Source</a>.
+        </p>
+      </footer>
+    </main>
+
+    <section id="loading" class="screen loading" hidden aria-live="polite">
+      <div class="loading-inner">
+        <p id="loading-label">Opening the camera…</p>
+        <div class="bar"><span id="loading-bar"></span></div>
+      </div>
+    </section>
+
+    <section id="ar" class="screen ar" hidden>
+      <div id="stage" class="stage"></div>
+
+      <div id="scan" class="scan">
+        <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p>Point the camera at one of the postcards</p>
+      </div>
+
+      <div id="found" class="found" hidden>
+        <div class="found-text">
+          <p id="found-title" class="found-title"></p>
+          <p id="found-note" class="found-note"></p>
+          <p id="found-credit" class="found-credit"></p>
+        </div>
+        <button id="night" class="button round" type="button" aria-pressed="false">Night</button>
+      </div>
+
+      <p id="tap-hint" class="tap-hint" hidden>Tap anywhere to switch to night</p>
+      <p id="wait-hint" class="tap-hint" hidden>Loading the panorama…</p>
+
+      <button id="close" class="close" type="button" aria-label="Stop the camera">✕</button>
+    </section>
+
+    <section id="error" class="screen error" hidden role="alert">
+      <div class="error-inner">
+        <h2 id="error-title"></h2>
+        <p id="error-body"></p>
+        <button id="error-retry" class="button primary" type="button">Try again</button>
+      </div>
+    </section>
+
+    <section id="viewer" class="screen viewer" hidden>
+      <img id="viewer-img" alt="" />
+      <p class="viewer-note">Point your phone at this screen. Turn the brightness up and avoid glare.</p>
+      <button id="viewer-prev" class="viewer-nav prev" type="button" aria-label="Previous postcard">‹</button>
+      <button id="viewer-next" class="viewer-nav next" type="button" aria-label="Next postcard">›</button>
+      <button id="viewer-close" class="close" type="button" aria-label="Close">✕</button>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

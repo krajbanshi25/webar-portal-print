@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.sources/
+.netlify/
+.DS_Store
+*.log
+.env*
+.claude/
+CLAUDE.md
+AGENTS.md

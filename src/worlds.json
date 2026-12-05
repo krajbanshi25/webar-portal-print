@@ -1,0 +1,88 @@
+[
+  {
+    "id": "forest",
+    "title": "Pfälzer Forest",
+    "note": "Sandstone ledge, early spring",
+    "hdri": "phalzer_forest_01",
+    "author": "Andreas Mischok",
+    "view": {
+      "yaw": 105,
+      "pitch": -4,
+      "fov": 72
+    },
+    "grade": {
+      "gain": 1,
+      "lift": 0
+    },
+    "day": "pollen",
+    "night": "fireflies",
+    "props": [
+      {
+        "model": "fern_02",
+        "part": "b",
+        "x": -0.36,
+        "y": -0.4,
+        "z": -0.42,
+        "height": 0.24,
+        "turn": 20
+      },
+      {
+        "model": "fern_02",
+        "part": "c",
+        "x": 0.37,
+        "y": -0.42,
+        "z": -0.65,
+        "height": 0.3,
+        "turn": 200
+      }
+    ]
+  },
+  {
+    "id": "grotto",
+    "title": "Blue Grotto",
+    "note": "Waterfall pool under an overhang",
+    "hdri": "blue_grotto",
+    "author": "Greg Zaal",
+    "view": {
+      "yaw": -28,
+      "pitch": 2,
+      "fov": 80
+    },
+    "grade": {
+      "gain": 1.35,
+      "lift": 6
+    },
+    "day": "mist",
+    "night": "fireflies",
+    "props": [
+      {
+        "model": "fern_02",
+        "part": "a",
+        "x": 0.34,
+        "y": -0.4,
+        "z": -0.45,
+        "height": 0.24,
+        "turn": 120
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "title": "Snowy Forest Path",
+    "note": "Fresh snow, low winter sun",
+    "hdri": "snowy_forest_path_01",
+    "author": "Oliksiy Yakovlyev",
+    "view": {
+      "yaw": -32,
+      "pitch": 5,
+      "fov": 72
+    },
+    "grade": {
+      "gain": 1,
+      "lift": 0
+    },
+    "day": "snow",
+    "night": "snow",
+    "props": []
+  }
+]
