@@ -6,8 +6,11 @@ import { WORLDS } from "./lib/worlds";
 import { fetchWithProgress, loadWorld } from "./scene/assets";
 import { Portal } from "./scene/portal";
 import { Stage, hasWebGL } from "./scene/stage";
+import { watchNetlifyBadge } from "./ui/badge";
 import { $, isHandheld, show } from "./ui/dom";
 import { renderQr } from "./ui/qr";
+
+watchNetlifyBadge();
 
 // ---------- intro ----------
 

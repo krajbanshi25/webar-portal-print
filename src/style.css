@@ -7,7 +7,11 @@
   --serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
+  --badge-clear: 0px;
 }
+
+/* Room for Netlify's badge in the bottom-right corner (see src/ui/badge.ts). */
+html.nl-badge { --badge-clear: 60px; }
 
 * { box-sizing: border-box; }
 
@@ -31,7 +35,7 @@ a { color: inherit; text-underline-offset: 2px; }
 .intro {
   max-width: 980px;
   margin: 0 auto;
-  padding: max(28px, env(safe-area-inset-top)) 22px 40px;
+  padding: max(28px, env(safe-area-inset-top)) 22px calc(40px + var(--badge-clear));
 }
 
 .kicker {
@@ -145,9 +149,13 @@ h1 {
   color: var(--muted);
 }
 
+/* On phones the three cards share one row, so Start camera is on the first screen. */
 @media (max-width: 720px) {
-  .cards { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .card:nth-child(3) { grid-column: 1 / -1; width: 60%; justify-self: center; }
+  .cards { gap: 10px; margin: 24px 0 22px; }
+  .card { padding: 5px 5px 0; }
+  .card-caption { padding: 6px 1px 7px; }
+  .card-title { font-size: 13px; line-height: 1.15; }
+  .card-no { display: none; }
   .lede { font-size: 17px; }
 }
 
@@ -223,7 +231,7 @@ h1 {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--badge-clear));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -289,7 +297,7 @@ h1 {
 }
 
 .viewer img { max-width: 94vw; max-height: 84dvh; display: block; }
-.viewer-note { position: absolute; bottom: 14px; margin: 0; font-size: 13px; color: #999; text-align: center; padding: 0 16px; }
+.viewer-note { position: absolute; bottom: calc(14px + var(--badge-clear)); margin: 0; font-size: 13px; color: #999; text-align: center; padding: 0 16px; }
 
 .viewer-nav {
   position: absolute;
