@@ -4,6 +4,8 @@ Three postcards that open into the places they show. Point your phone at a card 
 
 It runs in the mobile browser. No app, no account, nothing to install.
 
+**Live:** [webar-portal-print-kr.netlify.app](https://webar-portal-print-kr.netlify.app). Open it on your phone, or on a laptop to get the QR code and the cards to scan off the screen.
+
 ![Portal Print](public/og.jpg)
 
 ## What it does
