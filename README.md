@@ -123,7 +123,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint, tests and a bu
 
 ## Known limitations
 
-- **Tested so far:** with a simulated camera in desktop and phone-sized Chrome, MindAR finds and tracks all three cards and the portal lines up. The page layout and the "No camera found" screen were also checked in Safari in the iOS Simulator. **Not yet tested here:** a real phone camera pointed at printed cards. Results depend on light and paper, so try it on yours before showing it to anyone.
+- **Tested on:** an iPhone 17 in Safari and an Android phone in Chrome. Before that, with a simulated camera in desktop and phone-sized Chrome (all three cards found and tracked, portal lined up), and in Safari in the iOS Simulator for layout and the "No camera found" screen. Tracking still depends on light and paper: matte cards in even light work best.
 - On iPhones, TensorFlow.js runs on Safari's WebGL, which usually takes a little longer to start tracking than Chrome on Android.
 - One card is tracked at a time.
 
