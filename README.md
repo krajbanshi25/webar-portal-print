@@ -6,7 +6,9 @@ It runs in the mobile browser. No app, no account, nothing to install.
 
 **Live:** [webar-portal-print-kr.netlify.app](https://webar-portal-print-kr.netlify.app). Open it on your phone, or on a laptop to get the QR code and the cards to scan off the screen.
 
-![Portal Print](public/og.jpg)
+<img src="docs/demo.gif" width="260" alt="Portal Print on an iPhone: a postcard on a laptop screen opens into a 3D forest scene" />
+
+_Recorded on an iPhone 17, scanning the cards off a laptop screen._
 
 ## What it does
 
