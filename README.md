@@ -34,7 +34,7 @@ src/
   ar/         image-tracker.ts (camera, MindAR, projection), camera-errors.ts
   scene/      portal.ts, sky.ts (shader), particles.ts, assets.ts, stage.ts
   lib/        pano.ts (panorama maths, unit tested), worlds.ts, random.ts
-  ui/         small DOM helpers and the QR code
+  ui/         small DOM helpers, the QR code, badge.ts (keeps controls clear of Netlify's badge)
   worlds.json the three places: view direction, grading, particles, props
 scripts/      fetch sources, build assets, compile targets, make the print PDF
 ```
@@ -111,6 +111,8 @@ npm run targets:sheet    # rebuilds the A4 PDF
 
 Netlify serves over HTTPS, so the camera works straight away. `netlify.toml` also sets a `Permissions-Policy` that allows the camera on this site only, and long cache lifetimes for the hashed JS and for the panoramas.
 
+On the free plan Netlify adds a small "Powered by Netlify" badge to the bottom-right corner of every page. The page can't move or restyle it, so `src/ui/badge.ts` watches for it and moves up the controls that would sit underneath. On a paid plan you can turn the badge off under **Project configuration → General**, and the layout goes back to normal by itself.
+
 GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint, tests and a build on every push and pull request.
 
 ## Performance notes
@@ -121,7 +123,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint, tests and a bu
 
 ## Known limitations
 
-- Tested with simulated camera frames in desktop Chrome: MindAR finds and tracks all three cards and the portal lines up. Day-to-day results on real phones depend on light and paper, so try it on yours before showing it to anyone.
+- **Tested so far:** with a simulated camera in desktop and phone-sized Chrome, MindAR finds and tracks all three cards and the portal lines up. The page layout and the "No camera found" screen were also checked in Safari in the iOS Simulator. **Not yet tested here:** a real phone camera pointed at printed cards. Results depend on light and paper, so try it on yours before showing it to anyone.
 - On iPhones, TensorFlow.js runs on Safari's WebGL, which usually takes a little longer to start tracking than Chrome on Android.
 - One card is tracked at a time.
 
